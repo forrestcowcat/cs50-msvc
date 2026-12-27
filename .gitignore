@@ -1,0 +1,6 @@
+build/
+lib/
+*.exe
+*.pdb
+*.obj
+cs50_report.log
