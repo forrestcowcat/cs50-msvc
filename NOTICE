@@ -5,4 +5,4 @@ Parts of cs50-msvc not under the MIT licence in LICENSE
   2026-09-12), Copyright (c) 2023, All rights reserved, under the BSD 3-Clause License in the head of each file.
   The changes are marked [patched] (cs50.h: the __attribute__ macro).  The LICENSE file of that repository is the
   GNU GPL, version 3; the two files themselves name BSD 3-Clause.
-- third_party/cowkit_0.39.07: two parts of CowKit, by Forrest Cowcat, MIT (its own LICENSE).
+- third_party/cowkit_0.39.08: two parts of CowKit, by Forrest Cowcat, MIT (its own LICENSE).

@@ -295,4 +295,17 @@ static __inline int cowkit_c_fscanf(FILE *stream, const char *format, ...)
 #endif
 
 #endif /* _MSC_VER */
+
+/* [patched] CowKit 0.39.08, requested by Forrest Cowcat (CS50's inheritance): POSIX has these two in <stdlib.h>; neither
+   MSVC nor MinGW-w64 has them.  Code: cowkit_posix/programs/src/random_compat.c (cowkit_posix_programs). */
+#ifdef COWKIT_C_NAMES_PROGRAM
+#ifdef __cplusplus
+extern "C" {
+#endif
+long random(void);
+void srandom(unsigned int seed);
+#ifdef __cplusplus
+}
+#endif
+#endif
 #endif /* COWKIT_C_NAMES_H */

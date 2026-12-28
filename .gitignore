@@ -4,3 +4,7 @@ lib/
 *.pdb
 *.obj
 cs50_report.log
+course/
+course_report.log
+binary_test.raw
+names.txt

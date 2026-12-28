@@ -1,7 +1,7 @@
-# cs50-msvc, requested by Forrest Cowcat: CS50's library and every programs/*.c (one file, one program).
+# cs50-msvc, requested by Forrest Cowcat: CS50's library and every program in programs/ (a .c file, or a folder of them).
 # Visual Studio: File > Open > Folder, this folder; pick a program beside the green arrow.
 cmake_minimum_required(VERSION 3.21)
-project(cs50-msvc VERSION 1.0.2 LANGUAGES C CXX)   # C++: CowKit's prelude
+project(cs50-msvc VERSION 1.0.4 LANGUAGES C CXX)   # C++: CowKit's prelude
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_CXX_STANDARD 17)
 if(NOT WIN32)
@@ -9,7 +9,7 @@ if(NOT WIN32)
 endif()
 
 # CowKit's POSIX parts: unistd.h, strings.h, getopt.h, sys/resource.h ...
-set(_posix ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cowkit_0.39.07/cowkit_posix)
+set(_posix ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cowkit_0.39.08/cowkit_posix)
 file(GLOB _posix_sources ${_posix}/prelude/src/*.cpp ${_posix}/programs/src/*.c)
 add_library(cs50 STATIC src/cs50.c include/cs50.h ${_posix_sources})
 target_include_directories(cs50 PUBLIC include ${_posix}/programs/include ${_posix}/prelude/include)
@@ -28,6 +28,7 @@ if(MSVC)
     set_source_files_properties(src/cs50.c PROPERTIES COMPILE_OPTIONS "/FI${_posix}/prelude/include/cowkit_c_names.h")
 else()
     target_compile_options(cs50 PRIVATE -Wall -Wextra)
+    target_compile_options(cs50 INTERFACE -include ${_posix}/prelude/include/cowkit_c_names.h)   # random, srandom
 endif()
 
 file(GLOB _programs CONFIGURE_DEPENDS programs/*.c)
@@ -36,10 +37,22 @@ foreach(_p IN LISTS _programs)
     add_executable(${_name} ${_p})
     target_link_libraries(${_name} PRIVATE cs50)
 endforeach()
+# A folder in programs/ is one program too, from all its .c files: programs/speller/*.c -> speller
+file(GLOB _folders CONFIGURE_DEPENDS LIST_DIRECTORIES true programs/*)
+foreach(_f IN LISTS _folders)
+    file(GLOB _sources CONFIGURE_DEPENDS ${_f}/*.c)
+    if(IS_DIRECTORY ${_f} AND _sources)
+        get_filename_component(_name ${_f} NAME)
+        add_executable(${_name} ${_sources})
+        target_link_libraries(${_name} PRIVATE cs50)
+    endif()
+endforeach()
 
 enable_testing()
 add_executable(test_library tests/library.c)
 target_link_libraries(test_library PRIVATE cs50)
+add_executable(test_random tests/random.c)
+target_link_libraries(test_random PRIVATE cs50)
 add_executable(test_binary tests/binary.c)
 target_link_libraries(test_binary PRIVATE cs50)
 function(cs50_test name program input want)
@@ -54,6 +67,8 @@ cs50_test(names names "28|" "Number: cat, 28")
 cs50_test(options options "" "filter g, times 5, word cat, is it CAT: yes, clock: ok" -g -n 5 cat)
 cs50_test(options_joined options "" "filter r, times 12, word dog, is it CAT: no, clock: ok" -rn12 dog)
 cs50_test(binary test_binary "" "256 bytes written, 256 read, 0 wrong")
+cs50_test(random test_random "" "same seed: same, out of range: 0, thirds: even")
+cs50_test(greeting greeting "Cat|" "Name: hello, Cat")
 cs50_test(library test_library
     "ab||x|2147483647|-5x|-5|99999999999999999999|7| 8|9007199254740993|1e3|2.5|0x10|-0.125||two words|"
     "char: char: char: [x]\nint 1: int 1: int 1: [-5]\nlong: long: [7]\nlong long: long long: [9007199254740993]\nfloat: float: [2.500]\ndouble: double: [-0.125]\nempty: words: [][two words]\nend: NULL\nend: INT_MAX")

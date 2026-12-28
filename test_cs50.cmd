@@ -24,11 +24,11 @@ echo. >> "%LOG%"
 echo == make binary (256, 256, 0) >> "%LOG%"
 call "%~dp0make.cmd" binary >> "%LOG%" 2>&1
 binary.exe >> "%LOG%" 2>&1
-echo == make vla, cl.exe (errors are right here: C2057) >> "%LOG%"
+echo == make vla CC=cl (errors are right here: C2057) >> "%LOG%"
+call "%~dp0make.cmd" vla CC=cl >> "%LOG%" 2>&1
+echo == make vla (by itself with clang-cl; last: 16) >> "%LOG%"
 call "%~dp0make.cmd" vla >> "%LOG%" 2>&1
-echo == make vla CC=clang-cl (only when it is installed) >> "%LOG%"
-call "%~dp0make.cmd" vla CC=clang-cl >> "%LOG%" 2>&1
 if exist vla.exe echo 5| vla.exe >> "%LOG%" 2>&1
-findstr /c:"tests passed" /c:"hello, Cowcat" /c:"256 bytes" "%LOG%"
+findstr /c:"tests passed" /c:"hello, Cowcat" /c:"0 wrong" /c:"last: 16" "%LOG%"
 echo       %LOG%
 endlocal
