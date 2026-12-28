@@ -1,7 +1,7 @@
 # cs50-msvc, requested by Forrest Cowcat: CS50's library and every program in programs/ (a .c file, or a folder of them).
 # Visual Studio: File > Open > Folder, this folder; pick a program beside the green arrow.
 cmake_minimum_required(VERSION 3.21)
-project(cs50-msvc VERSION 1.0.4 LANGUAGES C CXX)   # C++: CowKit's prelude
+project(cs50-msvc VERSION 1.0.5 LANGUAGES C CXX)   # C++: CowKit's prelude
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_CXX_STANDARD 17)
 if(NOT WIN32)
@@ -55,6 +55,8 @@ add_executable(test_random tests/random.c)
 target_link_libraries(test_random PRIVATE cs50)
 add_executable(test_binary tests/binary.c)
 target_link_libraries(test_binary PRIVATE cs50)
+add_executable(test_cplusplus tests/cplusplus.cpp)
+target_link_libraries(test_cplusplus PRIVATE cs50)
 function(cs50_test name program input want)
     add_test(NAME ${name} COMMAND ${CMAKE_COMMAND} -DNAME=${name} -DEXE=$<TARGET_FILE:${program}> "-DRUNNER=${CMAKE_CROSSCOMPILING_EMULATOR}"
         "-DINPUT=${input}" "-DWANT=${want}" "-DARGS=${ARGN}" -P ${CMAKE_SOURCE_DIR}/tests/run.cmake)
@@ -69,6 +71,7 @@ cs50_test(options_joined options "" "filter r, times 12, word dog, is it CAT: no
 cs50_test(binary test_binary "" "256 bytes written, 256 read, 0 wrong")
 cs50_test(random test_random "" "same seed: same, out of range: 0, thirds: even")
 cs50_test(greeting greeting "Cat|" "Name: hello, Cat")
+cs50_test(cplusplus test_cplusplus "Cat|9|" "Name: Lives: Cat has 9")
 cs50_test(library test_library
     "ab||x|2147483647|-5x|-5|99999999999999999999|7| 8|9007199254740993|1e3|2.5|0x10|-0.125||two words|"
     "char: char: char: [x]\nint 1: int 1: int 1: [-5]\nlong: long: [7]\nlong long: long long: [9007199254740993]\nfloat: float: [2.500]\ndouble: double: [-0.125]\nempty: words: [][two words]\nend: NULL\nend: INT_MAX")

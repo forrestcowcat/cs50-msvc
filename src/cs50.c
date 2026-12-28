@@ -38,6 +38,11 @@
 
 #define _GNU_SOURCE
 
+// Keep MSVC from rejecting sscanf
+#ifndef _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
 #include <ctype.h>
 #include <errno.h>
 #include <float.h>
@@ -53,7 +58,7 @@
 #include "cs50.h"
 
 // Disable warnings from some compilers about the way we use variadic arguments
-#if defined(__GNUC__) || defined(__clang__)   // [patched] cs50-msvc: cl.exe does not know GCC's pragmas (warning C4068)
+#if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wformat-security"
 #endif
@@ -489,6 +494,6 @@ INITIALIZER(setup)
 }
 
 // Re-enable warnings
-#if defined(__GNUC__) || defined(__clang__)   // [patched] cs50-msvc
+#if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic pop
 #endif

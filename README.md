@@ -1,4 +1,4 @@
-# cs50-msvc 1.0.4
+# cs50-msvc 1.0.5
 
 Compile the C programs of Harvard's CS50 with Visual Studio's own compiler (`cl`), on Windows, with no Linux, WSL or codespace.
 By Forrest Cowcat. Not made or endorsed by CS50.
@@ -7,7 +7,7 @@ By Forrest Cowcat. Not made or endorsed by CS50.
 
 Open the *x64 Native Tools Command Prompt for VS*, add this folder to the PATH, and work as in the course:
 
-    set "PATH=G:\dev\cs50-msvc_1.0.4;%PATH%"
+    set "PATH=G:\dev\cs50-msvc_1.0.5;%PATH%"
     make hello
     hello
 
@@ -19,7 +19,7 @@ In Visual Studio: *File > Open > Folder*, choose this folder, and pick a program
 
 | In the course | With `cl` | Here |
 |---|---|---|
-| `cs50.h`: `__attribute__((format(printf, 1, 2)))` after every function | syntax error | a macro that is empty for `cl` |
+| `cs50.h`: `__attribute__((format(printf, 1, 2)))` after every function | syntax error | a macro that is empty for `cl`; in CS50's own library since 11.0.5 ([#355](https://github.com/cs50/libcs50/pull/355)) |
 | `strings.h`, `unistd.h`, `getopt`, `getrusage`, `random` | no such file, no such function | from [CowKit](https://github.com/forrestcowcat/cowkit) |
 | `strcpy`, `scanf`, `fopen`, `strdup` | warning C4996 | the same functions under names `cl` does not warn about (CowKit) |
 | `fopen(name, "r")` for pictures and sound | Windows reads them as text: line ends change, byte 26 ends the file | files are binary unless asked otherwise, as on Linux (Microsoft's `binmode.obj`) |
@@ -41,7 +41,9 @@ John Ioannidis told me about CS50. In 2021 I asked him how to compile it with MS
 
 "To John Ioannidis, your code fire burns forever in this repository."
 
-Forrest Cowcat · 兽人ID(ORCID): https://orcid.org/0000-0001-6239-5720
+如果我是dj 你会爱我吗 · If I were a DJ, would you love me?
+
+Forrest Cowcat · [Spotify](https://open.spotify.com/artist/3eb84Zpkfx3p3G3XPa1Gjz) · 兽人ID(ORCID): https://orcid.org/0000-0001-6239-5720
 
 ## Licence
 
