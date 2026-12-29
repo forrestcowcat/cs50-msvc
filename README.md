@@ -1,7 +1,7 @@
 # cs50-msvc 1.0.5
 
 Compile the C programs of Harvard's CS50 with Visual Studio's own compiler (`cl`), on Windows, with no Linux, WSL or codespace.
-By Forrest Cowcat. Not made or endorsed by CS50.
+By Forrest Cowcat. Not made or endorsed by CS50; its change to `cs50.h` is part of CS50's own library since 11.0.5 ([#355](https://github.com/cs50/libcs50/pull/355)).
 
 ## Use it
 
