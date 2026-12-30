@@ -1,4 +1,4 @@
-# cs50-msvc 1.0.5
+# cs50-msvc 1.0.6
 
 Compile the C programs of Harvard's CS50 with Visual Studio's own compiler (`cl`), on Windows, with no Linux, WSL or codespace.
 By Forrest Cowcat. Not made or endorsed by CS50; its change to `cs50.h` is part of CS50's own library since 11.0.5 ([#355](https://github.com/cs50/libcs50/pull/355)).
@@ -7,7 +7,7 @@ By Forrest Cowcat. Not made or endorsed by CS50; its change to `cs50.h` is part 
 
 Open the *x64 Native Tools Command Prompt for VS*, add this folder to the PATH, and work as in the course:
 
-    set "PATH=G:\dev\cs50-msvc_1.0.5;%PATH%"
+    set "PATH=G:\dev\cs50-msvc_1.0.6;%PATH%"
     make hello
     hello
 

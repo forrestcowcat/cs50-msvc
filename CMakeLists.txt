@@ -1,7 +1,7 @@
 # cs50-msvc, requested by Forrest Cowcat: CS50's library and every program in programs/ (a .c file, or a folder of them).
 # Visual Studio: File > Open > Folder, this folder; pick a program beside the green arrow.
 cmake_minimum_required(VERSION 3.21)
-project(cs50-msvc VERSION 1.0.5 LANGUAGES C CXX)   # C++: CowKit's prelude
+project(cs50-msvc VERSION 1.0.6 LANGUAGES C CXX)   # C++: CowKit's prelude
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_CXX_STANDARD 17)
 if(NOT WIN32)

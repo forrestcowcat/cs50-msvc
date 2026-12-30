@@ -126,6 +126,8 @@ string get_string(va_list *args, const char *format, ...) CS50_PRINTF(2, 3);
 #endif
 
 // [patched] cs50-msvc, requested by Forrest Cowcat: for the prototypes above only, not for the programs
+#ifndef CS50_LIBRARY_ITSELF
 #undef CS50_PRINTF
+#endif
 
 #endif
